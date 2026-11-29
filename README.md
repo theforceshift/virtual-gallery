@@ -37,6 +37,13 @@ python3 -m http.server 8000
 3. **Hosting**: Vercel, Netlify hoặc Cloudflare Pages → import repo → không cần build command, output là thư mục gốc. Có thể gắn tên miền riêng.
 4. Vào `/admin.html`, đăng nhập, kéo thả poster. Admin tự tạo bản nhẹ (1100px) cho tường và bản lớn (2200px) để xem toàn màn hình.
 
+## Giữ Supabase không bị pause
+
+Gói Free của Supabase tự pause project sau ~7 ngày không có truy vấn. Workflow
+`.github/workflows/keep-supabase-alive.yml` (GitHub Actions) đọc 1 dòng từ bảng `posters`
+mỗi 3 ngày. Không cần secret. Chạy thử: tab **Actions** → *Keep Supabase alive* → **Run workflow**.
+Nếu một lần chạy báo đỏ, project có thể đã bị pause: vào Supabase dashboard bấm **Restore**.
+
 ## Tinh chỉnh nhanh (đầu file `gallery.js`)
 
 - `SPEED`: tốc độ đi · `FRAME_MS`: 200ms/frame
